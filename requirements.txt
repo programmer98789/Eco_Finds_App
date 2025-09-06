@@ -1,0 +1,5 @@
+# Python Dependencies for EcoFinds Marketplace
+# This file specifies the Python packages required for local development
+
+# Core Python libraries (usually included with Python 3.7+)
+# No external dependencies required for basic functionality

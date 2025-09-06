@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFinds - Enhanced Sustainable Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header hidden" id="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo">
+                    <h1>🌱 EcoFinds</h1>
+                </div>
+                <nav class="header__nav">
+                    <button class="nav-btn" data-view="dashboard">🏠 Home</button>
+                    <button class="nav-btn" data-view="categories">📱 Categories</button>
+                    <button class="nav-btn" data-view="wallet">💰 Wallet</button>
+                    <button class="nav-btn" data-view="orders">📦 Orders</button>
+                </nav>
+                <div class="header__user">
+                    <button class="cart-btn" onclick="showView('cart')">
+                        🛒 <span id="cart-count">0</span>
+                    </button>
+                    <div class="wallet-balance">
+                        Balance: $<span id="header-wallet-balance">0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav hidden" id="bottom-nav">
+        <button class="bottom-nav-btn active" data-view="dashboard">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="bottom-nav-btn" data-view="categories">
+            <span class="nav-icon">📱</span>
+            <span class="nav-label">Shop</span>
+        </button>
+        <button class="bottom-nav-btn" data-view="cart">
+            <span class="nav-icon">🛒</span>
+            <span class="nav-label">Cart</span>
+        </button>
+        <button class="bottom-nav-btn" data-view="wallet">
+            <span class="nav-icon">💰</span>
+            <span class="nav-label">Wallet</span>
+        </button>
+        <button class="bottom-nav-btn" data-view="orders">
+            <span class="nav-icon">📦</span>
+            <span class="nav-label">Orders</span>
+        </button>
+    </div>
+
+    <!-- Login/Signup View -->
+    <div class="view active" id="auth-view">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1 class="auth-logo">🌱 EcoFinds</h1>
+                    <p class="auth-subtitle">Enhanced Sustainable Marketplace</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+                </div>
+
+                <form class="auth-form active" id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                </form>
+
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-control" id="signup-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="signup-password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign Up</button>
+                </form>
+
+                <div class="auth-demo">
+                    <p><strong>Demo Account:</strong> john@example.com / password123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div class="view" id="dashboard-view">
+        <div class="container">
+            <div class="dashboard-welcome">
+                <h2>Welcome, <span id="dashboard-username"></span>!</h2>
+                <div class="wallet-card">
+                    <div class="wallet-info">
+                        <span class="wallet-icon">💰</span>
+                        <div>
+                            <p class="wallet-label">Wallet Balance</p>
+                            <p class="wallet-amount">$<span id="dashboard-wallet-balance">0.00</span></p>
+                        </div>
+                    </div>
+                    <button class="btn btn--secondary btn--sm" onclick="showView('wallet')">Manage</button>
+                </div>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <span class="stat-icon">📦</span>
+                    <div class="stat-info">
+                        <h3 id="active-orders-count">0</h3>
+                        <p>Active Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🎁</span>
+                    <div class="stat-info">
+                        <h3 id="gift-cards-count">0</h3>
+                        <p>Gift Cards</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🛒</span>
+                    <div class="stat-info">
+                        <h3 id="cart-items-dashboard">0</h3>
+                        <p>Items in Cart</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-categories">
+                <h3>Shop by Category</h3>
+                <div class="category-grid" id="dashboard-categories">
+                    <!-- Categories will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories View -->
+    <div class="view" id="categories-view">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-list" id="category-list">
+                <!-- Categories will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Products View -->
+    <div class="view" id="products-view">
+        <div class="container">
+            <div class="products-header">
+                <button class="btn btn--outline" onclick="goBack()">← Back</button>
+                <h2 id="products-title">Products</h2>
+                <div class="search-container">
+                    <input type="text" class="form-control" placeholder="Search..." id="search-input">
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail View -->
+    <div class="view" id="product-detail-view">
+        <div class="container">
+            <button class="btn btn--outline" onclick="goBack()">← Back</button>
+            <div class="product-detail" id="product-detail-content">
+                <!-- Product details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart View -->
+    <div class="view" id="cart-view">
+        <div class="container">
+            <h2>Shopping Cart</h2>
+            <div class="cart-content" id="cart-content">
+                <!-- Cart items will be populated here -->
+            </div>
+            <div class="cart-footer" id="cart-footer">
+                <!-- Cart total and checkout button -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout View -->
+    <div class="view" id="checkout-view">
+        <div class="container">
+            <div class="checkout-header">
+                <button class="btn btn--outline" onclick="showView('cart')">← Back to Cart</button>
+                <h2>Checkout</h2>
+            </div>
+            
+            <div class="checkout-content">
+                <div class="checkout-section">
+                    <h3>Order Summary</h3>
+                    <div class="order-summary" id="order-summary">
+                        <!-- Order items will be populated here -->
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h3>Gift Card</h3>
+                    <div class="gift-card-section">
+                        <input type="text" class="form-control" placeholder="Enter gift card code" id="gift-card-input">
+                        <button class="btn btn--outline btn--sm" onclick="applyGiftCard()">Apply</button>
+                    </div>
+                    <div id="gift-card-applied" class="gift-card-applied hidden">
+                        <span class="status status--success">Gift card applied: -$<span id="gift-card-discount">0.00</span></span>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h3>Payment Method</h3>
+                    <div class="payment-methods" id="payment-methods">
+                        <!-- Payment methods will be populated here -->
+                    </div>
+                </div>
+
+                <div class="checkout-total">
+                    <div class="total-line">
+                        <span>Subtotal:</span>
+                        <span>$<span id="checkout-subtotal">0.00</span></span>
+                    </div>
+                    <div class="total-line" id="gift-card-discount-line" style="display: none;">
+                        <span>Gift Card Discount:</span>
+                        <span class="discount">-$<span id="checkout-gift-discount">0.00</span></span>
+                    </div>
+                    <div class="total-line total">
+                        <span>Total:</span>
+                        <span>$<span id="checkout-total">0.00</span></span>
+                    </div>
+                </div>
+
+                <button class="btn btn--primary btn--full-width btn--lg" onclick="processPayment()" id="place-order-btn">
+                    Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Processing View -->
+    <div class="view" id="payment-view">
+        <div class="container">
+            <div class="payment-container" id="payment-container">
+                <!-- Payment interface will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet View -->
+    <div class="view" id="wallet-view">
+        <div class="container">
+            <div class="wallet-header">
+                <h2>EcoFinds Wallet</h2>
+                <div class="wallet-balance-card">
+                    <div class="balance-info">
+                        <h3>Current Balance</h3>
+                        <div class="balance-amount">$<span id="wallet-balance">0.00</span></div>
+                    </div>
+                    <button class="btn btn--primary" onclick="showAddMoney()">Add Money</button>
+                </div>
+            </div>
+
+            <div class="wallet-actions">
+                <button class="btn btn--outline" onclick="showTransactionHistory()">Transaction History</button>
+                <button class="btn btn--outline" onclick="showGiftCards()">Gift Cards</button>
+            </div>
+
+            <div class="wallet-content" id="wallet-content">
+                <!-- Wallet content (add money, transactions, etc.) will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders View -->
+    <div class="view" id="orders-view">
+        <div class="container">
+            <h2>My Orders</h2>
+            <div class="orders-list" id="orders-list">
+                <!-- Orders will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail View -->
+    <div class="view" id="order-detail-view">
+        <div class="container">
+            <button class="btn btn--outline" onclick="showView('orders')">← Back to Orders</button>
+            <div class="order-detail" id="order-detail-content">
+                <!-- Order details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal hidden" id="loading-modal">
+        <div class="modal-content modal-loading">
+            <div class="loading-spinner"></div>
+            <p id="loading-text">Processing...</p>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="success-modal">
+        <div class="modal-content modal-success">
+            <div class="success-icon">✅</div>
+            <h3 id="success-title">Success!</h3>
+            <p id="success-message">Operation completed successfully.</p>
+            <button class="btn btn--primary" onclick="closeModal('success-modal')">OK</button>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="add-money-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Money to Wallet</h3>
+                <button class="modal-close" onclick="closeModal('add-money-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-money-form">
+                    <div class="form-group">
+                        <label class="form-label">Amount</label>
+                        <div class="amount-buttons">
+                            <button type="button" class="btn btn--outline btn--sm" onclick="setAmount(25)">$25</button>
+                            <button type="button" class="btn btn--outline btn--sm" onclick="setAmount(50)">$50</button>
+                            <button type="button" class="btn btn--outline btn--sm" onclick="setAmount(100)">$100</button>
+                            <button type="button" class="btn btn--outline btn--sm" onclick="setAmount(200)">$200</button>
+                        </div>
+                        <input type="number" class="form-control" id="add-money-amount" min="10" max="1000" step="1" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Add Money</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
